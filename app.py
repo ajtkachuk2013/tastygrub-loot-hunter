@@ -15,8 +15,8 @@ INTERVAL = max(60, int(os.getenv("SCAN_INTERVAL_SECONDS", "300")))
 DAILY_BUDGET = max(1, int(os.getenv("DAILY_SEARCH_BUDGET", "90")))
 DB_PATH = os.getenv("DB_PATH", "/tmp/loot_hunter.sqlite3")
 KEYWORDS = ("loot drop", "lootdrop", "supply drop", "drop event", "drop coordinates", "donut drop")
-COORD_RE = re.compile(r"(?<!\\d)(-?\\d{1,6})\\s*[, ]\\s*(-?\\d{1,3})\\s*[, ]\\s*(-?\\d{1,6})(?!\\d)")
-lock = threading.Lock()
+COORD_RE = re.compile(r"(?<!\d)(-?\d{1,6})\s*[, ]\s*(-?\d{1,3})\s*[, ]\s*(-?\d{1,6})(?!\d)")
+lock = threading.RLock()
 state = {"status": "starting", "last_scan": None, "next_scan": None, "found": 0, "error": None, "quota_used_today": 0}
 
 def db():
